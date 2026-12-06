@@ -231,3 +231,66 @@ body {
   html { scroll-behavior: auto; }
   * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Added: states, theme toggle, fallbacks ---------- */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn-primary:focus-visible,
+.btn-outline:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.btn-primary:disabled { opacity: .65; cursor: progress; transform: none; }
+.theme-btn { font-size: 1.1rem; line-height: 1; cursor: pointer; color: var(--text); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b3261e; }
+.form-ok { color: #1b6e3a; font-weight: 600; }
+.form-fail { color: #8b1f31; font-weight: 600; }
+.hidden { display: none; }
+.media-card, .event-image { background: linear-gradient(135deg, rgba(123,30,43,.12), rgba(123,30,43,.04)); }
+img.img-missing { visibility: hidden; position: relative; }
+.hero-video.hidden { display: none; }
+.hero-overlay { background-color: transparent; }
+.section-hero { background: radial-gradient(120% 90% at 20% 10%, rgba(123,30,43,.10), transparent 60%), var(--bg); }
+
+/* ---------- Dark mode ---------- */
+html.dark {
+  --bg: #15110f;
+  --bg-soft: #1b1613;
+  --surface: rgba(38, 30, 27, 0.78);
+  --surface-strong: rgba(46, 37, 33, 0.92);
+  --text: #f1e9e0;
+  --text-soft: #d2c5b9;
+  --accent: #e08a97;
+  --accent-soft: #eaa3ad;
+  --line: rgba(241, 233, 224, 0.16);
+  --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lift: 0 22px 48px rgba(0, 0, 0, 0.5);
+}
+html.dark body { background: radial-gradient(130% 70% at 10% -10%, rgba(224,138,151,.08), transparent 62%), var(--bg); color: var(--text); }
+html.dark .bg-warm { background-color: var(--bg); }
+html.dark .text-ink, html.dark .text-stone-700, html.dark .text-stone-600, html.dark .text-slate-600 { color: var(--text-soft); }
+html.dark .site-header { background: linear-gradient(to bottom, rgba(21,17,15,.95), rgba(21,17,15,.88)); }
+html.dark .hero-overlay { background: linear-gradient(110deg, rgba(21,17,15,.94), rgba(21,17,15,.72)); }
+html.dark footer { background: rgba(27,22,19,.8); border-color: var(--line); }
+html.dark .section-soft { background: linear-gradient(to bottom, rgba(255,255,255,.03), rgba(255,255,255,.02)); }
+html.dark .btn-primary { background: linear-gradient(135deg, #a8324a, #8f2e3d); border-color: #c4586d; color: #fff; }
+html.dark .btn-outline { color: var(--accent); background: rgba(255,255,255,.04); border-color: rgba(224,138,151,.6); }
+html.dark .contact-card input, html.dark .contact-card textarea { background: rgba(255,255,255,.06); color: var(--text); }
+html.dark .metric { background: rgba(255,255,255,.05); }
+html.dark .caption { color: var(--text-soft); }
+html.dark .form-ok { color: #7bd69a; }
+html.dark .form-fail, html.dark .error { color: #ff9aa6; }
+html.dark .icon-btn span { background: var(--text); }
+
+/* ---------- Legal / utility pages ---------- */
+html[lang="hi"] .lang-en, html[lang="en"] .lang-hi { display: none; }
+.prose-page { max-width: 46rem; margin: 0 auto; padding: 3rem 1rem 4rem; }
+.prose-page h1 { font-family: "Noto Serif Devanagari", serif; font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 1rem; }
+.prose-page h2 { font-size: 1.15rem; font-weight: 600; margin-top: 1.6rem; }
+.prose-page p, .prose-page li { color: var(--text-soft); margin-top: .5rem; }
+.prose-page ul { list-style: disc; padding-left: 1.3rem; }
+
+/* ---------- Print ---------- */
+@media print {
+  .site-header, .hero-video, .hero-overlay, #contactForm, #themeToggle, #langToggle, .skip-link { display: none !important; }
+  body { background: #fff; color: #000; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  a { color: inherit; text-decoration: underline; }
+}

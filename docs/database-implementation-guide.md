@@ -67,7 +67,7 @@ function getDbConnection(): PDO
 
 ## 5) Integration notes (what goes where)
 
-- `config/db.php` → shared DB credentials + PDO connection
+- `config/db.php` → DB settings + PDO connection (real credentials in git-ignored `config/config.local.php`)
 - `sql/contact_submissions.sql` → import via phpMyAdmin to create table
 - `backend/submit-consultation.php` → main backend endpoint
 - `backend/contact-submit.php` → compatibility route used by existing JS fetch

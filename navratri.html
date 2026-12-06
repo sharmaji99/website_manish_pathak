@@ -8,16 +8,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: { warm: "#f8f5ef", ink: "#1f1a17", accent: "#7b1e2b" },
-          },
-        },
-      };
-    </script>
+    <meta name="theme-color" content="#7b1e2b" />
+    <link rel="canonical" href="https://baglamukhisevastay.in/navratri.html" />
+    <link rel="icon" type="image/png" sizes="48x48" href="images/logo-48.png" />
+    <link rel="apple-touch-icon" href="images/logo-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pandit Manish Pathak" />
+    <meta property="og:title" content="Navratri Sadhana | Pandit Manish Pathak" />
+    <meta property="og:description" content="Join the Navratri Sadhana journey with guided rituals, daily sankalp, and sacred blessings." />
+    <meta property="og:url" content="https://baglamukhisevastay.in/navratri.html" />
+    <meta property="og:image" content="https://baglamukhisevastay.in/images/og-share.jpg" />
+    <meta property="og:locale" content="hi_IN" />
+    <meta property="og:locale:alternate" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/tailwind.css" />
     <link rel="stylesheet" href="css/theme.css" />
   </head>
   <body class="bg-warm font-sans text-ink">
@@ -26,12 +32,13 @@
         <a href="index.html" class="nav-link" data-i18n="backHome"></a>
         <div class="flex items-center gap-2">
           <button id="langToggle" class="btn-outline" type="button" aria-live="polite"></button>
+          <button id="themeToggle" class="icon-btn theme-btn" type="button" aria-pressed="false"></button>
           <a href="tel:+919926757320" class="btn-primary" data-i18n="callNow"></a>
         </div>
       </div>
     </header>
 
-    <main>
+    <main id="mainContent">
       <section class="section-hero section-pad">
         <div class="hero-overlay"></div>
         <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
@@ -42,7 +49,7 @@
             <a href="https://wa.me/919926757320" class="btn-primary mt-5 inline-flex" data-i18n="navratriCta"></a>
           </div>
           <figure class="reveal reveal-delay">
-            <img src="images/navratri-durga-altar.jpg" class="media-card" loading="lazy" alt="Decorated Durga altar with marigold, diya and incense" />
+            <img src="images/navratri-durga-altar.jpg" class="media-card" width="800" height="600" loading="lazy" decoding="async" alt="Decorated Durga altar with marigold, diya and incense" />
             <figcaption class="caption" data-i18n="navratriCaption"></figcaption>
           </figure>
         </div>
@@ -66,6 +73,7 @@
     <footer class="border-t border-stone-300/70 bg-white/70">
       <div class="mx-auto max-w-7xl px-4 py-6 text-sm text-stone-700 sm:px-6 lg:px-8">
         <p data-i18n="footerLine"></p>
+        <p class="mt-1"><a href="privacy.html" class="underline" data-i18n="privacyLink"></a></p>
       </div>
     </footer>
 

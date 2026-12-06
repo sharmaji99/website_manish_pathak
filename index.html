@@ -14,29 +14,39 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Inter", "sans-serif"],
-              serif: ["Noto Serif Devanagari", "serif"],
-            },
-            colors: {
-              warm: "#f8f5ef",
-              ink: "#1f1a17",
-              accent: "#7b1e2b",
-            },
-            boxShadow: {
-              soft: "0 14px 38px rgba(24, 16, 9, 0.09)",
-              lift: "0 22px 50px rgba(123, 30, 43, 0.16)",
-            },
-          },
-        },
-      };
-    </script>
+    <meta name="theme-color" content="#7b1e2b" />
+    <link rel="canonical" href="https://baglamukhisevastay.in/" />
+    <link rel="icon" type="image/png" sizes="48x48" href="images/logo-48.png" />
+    <link rel="apple-touch-icon" href="images/logo-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pandit Manish Pathak" />
+    <meta property="og:title" content="Pandit Manish Pathak | Sacred Premium Spiritual Guidance" />
+    <meta property="og:description" content="Premium Vedic rituals, spiritual consultations, and sacred events with Pandit Manish Pathak in Nalkheda and Ujjain." />
+    <meta property="og:url" content="https://baglamukhisevastay.in/" />
+    <meta property="og:image" content="https://baglamukhisevastay.in/images/og-share.jpg" />
+    <meta property="og:locale" content="hi_IN" />
+    <meta property="og:locale:alternate" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/tailwind.css" />
     <link rel="stylesheet" href="css/theme.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Pandit Manish Pathak",
+        "description": "Premium Vedic rituals, spiritual consultations, and sacred events with Pandit Manish Pathak in Nalkheda and Ujjain.",
+        "url": "https://baglamukhisevastay.in/",
+        "image": "https://baglamukhisevastay.in/images/og-share.jpg",
+        "logo": "https://baglamukhisevastay.in/images/logo-512.png",
+        "telephone": "+919926757320",
+        "areaServed": ["Nalkheda", "Ujjain", "Online"],
+        "address": { "@type": "PostalAddress", "addressLocality": "Nalkheda", "addressRegion": "Madhya Pradesh", "addressCountry": "IN" },
+        "availableLanguage": ["Hindi", "English"],
+        "sameAs": ["https://www.instagram.com/pandit.maabaglamukhinalkheda"]
+      }
+    </script>
   </head>
   <body class="bg-warm font-sans text-ink">
     <a class="skip-link" href="#mainContent" data-i18n="skipToContent"></a>
@@ -44,7 +54,7 @@
     <header class="site-header" id="top">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <a href="#top" class="flex items-center gap-3" aria-label="Pandit Manish Pathak home">
-          <img src="images/logo-pandit-manish-pathak.png" width="48" height="48" alt="Pandit Manish Pathak emblem" class="rounded-full border border-stone-300" loading="lazy" />
+          <img src="images/logo-96.png" width="48" height="48" alt="Pandit Manish Pathak emblem" class="rounded-full border border-stone-300" decoding="async" />
           <div>
             <p class="font-serif text-base font-semibold sm:text-lg" data-i18n="brandName"></p>
             <p class="text-xs text-stone-600" data-i18n="brandTag"></p>
@@ -62,6 +72,7 @@
           <a href="navratri.html" class="nav-link" data-i18n="navNavratri"></a>
           <a href="#contact" class="nav-link" data-i18n="navContact"></a>
           <button id="langToggle" class="btn-outline" type="button" aria-live="polite"></button>
+          <button id="themeToggle" class="icon-btn theme-btn" type="button" aria-pressed="false"></button>
           <a href="tel:+919926757320" class="btn-primary" data-i18n="callNow"></a>
         </nav>
       </div>
@@ -104,7 +115,7 @@
               <p class="section-copy" data-i18n="aboutText"></p>
             </div>
             <figure class="reveal reveal-delay">
-              <img src="images/about-guru-portrait.png" alt="Pandit Manish Pathak seated near sacred scriptures in a calm prayer hall" loading="lazy" class="media-card" />
+              <img src="images/about-guru-portrait-800.webp" srcset="images/about-guru-portrait-480.webp 480w, images/about-guru-portrait-800.webp 800w" sizes="(min-width: 1024px) 560px, 100vw" width="800" height="683" alt="Pandit Manish Pathak seated near sacred scriptures in a calm prayer hall" loading="lazy" decoding="async" class="media-card" />
             </figure>
           </div>
         </div>
@@ -141,15 +152,15 @@
           <h2 class="section-title text-center" data-i18n="eventsTitle"></h2>
           <div class="mt-8 grid gap-6 lg:grid-cols-3">
             <article class="event-card reveal">
-              <img src="images/event-navratri-lamps.jpg" alt="Rows of sacred lamps illuminating Navratri altar" loading="lazy" class="event-image" />
+              <img src="images/event-navratri-lamps.jpg" alt="Rows of sacred lamps illuminating Navratri altar" width="640" height="480" loading="lazy" decoding="async" class="event-image" />
               <h3 data-i18n="event1Title"></h3><p data-i18n="event1Text"></p>
             </article>
             <article class="event-card reveal reveal-delay">
-              <img src="images/event-rudrabhishek-ujjain.jpg" alt="Rudrabhishek ritual with flowing water and bilva leaves" loading="lazy" class="event-image" />
+              <img src="images/event-rudrabhishek-ujjain.jpg" alt="Rudrabhishek ritual with flowing water and bilva leaves" width="640" height="480" loading="lazy" decoding="async" class="event-image" />
               <h3 data-i18n="event2Title"></h3><p data-i18n="event2Text"></p>
             </article>
             <article class="event-card reveal">
-              <img src="images/event-online-satsang.jpg" alt="Online satsang setup with scripture and warm ambient lighting" loading="lazy" class="event-image" />
+              <img src="images/event-online-satsang.jpg" alt="Online satsang setup with scripture and warm ambient lighting" width="640" height="480" loading="lazy" decoding="async" class="event-image" />
               <h3 data-i18n="event3Title"></h3><p data-i18n="event3Text"></p>
             </article>
           </div>
@@ -165,24 +176,30 @@
             <div class="mt-6 flex flex-wrap gap-3">
               <a href="https://wa.me/919926757320" class="social-pill" data-i18n="socialWhatsapp"></a>
               <a href="https://www.instagram.com/pandit.maabaglamukhinalkheda" class="social-pill" data-i18n="socialInstagram"></a>
-              <a href="https://youtube.com" class="social-pill" data-i18n="socialYoutube"></a>
+              <a href="https://youtube.com" class="social-pill" rel="noopener" data-i18n="socialYoutube"></a>
             </div>
           </div>
 
-          <form id="contactForm" class="contact-card reveal reveal-delay" novalidate>
+          <form id="contactForm" class="contact-card reveal reveal-delay" novalidate aria-describedby="formStatus">
             <label for="name" data-i18n="formName"></label>
-            <input id="name" name="name" type="text" required data-i18n-placeholder="formNamePlaceholder" />
+            <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" aria-describedby="errorName" data-i18n-placeholder="formNamePlaceholder" />
             <small class="error" id="errorName"></small>
 
             <label for="phone" data-i18n="formPhone"></label>
-            <input id="phone" name="phone" type="tel" required data-i18n-placeholder="formPhonePlaceholder" />
+            <input id="phone" name="phone" type="tel" required maxlength="16" inputmode="numeric" autocomplete="tel-national" aria-describedby="errorPhone" data-i18n-placeholder="formPhonePlaceholder" />
             <small class="error" id="errorPhone"></small>
 
             <label for="message" data-i18n="formMessage"></label>
-            <textarea id="message" name="message" rows="4" required data-i18n-placeholder="formMessagePlaceholder"></textarea>
+            <textarea id="message" name="message" rows="4" required maxlength="2000" aria-describedby="errorMessage" data-i18n-placeholder="formMessagePlaceholder"></textarea>
             <small class="error" id="errorMessage"></small>
 
-            <button type="submit" class="btn-primary mt-2" data-i18n="formSubmit"></button>
+            <div class="hp" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <p class="text-xs text-stone-600"><span data-i18n="consentText"></span> <a href="privacy.html" class="underline" data-i18n="privacyLink"></a></p>
+            <button type="submit" id="formSubmit" class="btn-primary mt-2" data-i18n="formSubmit"></button>
             <p id="formStatus" role="status" aria-live="polite" class="text-sm"></p>
           </form>
         </div>
@@ -194,7 +211,8 @@
         <div>
           <p class="font-serif text-lg font-semibold" data-i18n="brandName"></p>
           <p class="mt-1 text-sm text-slate-600" data-i18n="footerTagline"></p>
-           <p data-i18n="footerLine"></p>
+          <p data-i18n="footerLine"></p>
+          <p class="mt-1"><a href="privacy.html" class="underline" data-i18n="privacyLink"></a></p>
         </div>
        
          <div class="text-sm text-slate-600 lg:text-right">

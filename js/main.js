@@ -404,7 +404,7 @@ function setupMenu() {
 
   qsa("#mainNav a").forEach((link) => {
     link.addEventListener("click", () => {
-      if (window.innerWidth < 1024) {
+      if (window.innerWidth < 1280) {
         mainNav.classList.remove("open");
         menuBtn.setAttribute("aria-expanded", "false");
       }

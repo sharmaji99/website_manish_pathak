@@ -22,7 +22,7 @@ defined('DB_USER') || define('DB_USER', $env('DB_USER', 'your_database_user'));
 defined('DB_PASS') || define('DB_PASS', $env('DB_PASS', 'your_database_password'));
 // Secret used to hash visitor IPs for rate limiting. Set a long random value in config.local.php.
 defined('IP_HASH_SALT') || define('IP_HASH_SALT', $env('IP_HASH_SALT', 'change-me'));
-// Optional: set to your site origin (e.g. https://baglamukhisevastay.in) to restrict form posts to it.
+// Optional: set to your site origin (e.g. https://baglamukhisevastay.online) to restrict form posts to it.
 defined('ALLOWED_HOSTS') || define('ALLOWED_HOSTS', $env('ALLOWED_HOSTS', ''));
 
 function getDbConnection(): PDO

@@ -4,4 +4,4 @@ Disallow: /backend/
 Disallow: /config/
 Disallow: /sql/
 
-Sitemap: https://baglamukhisevastay.in/sitemap.xml
+Sitemap: https://baglamukhisevastay.online/sitemap.xml

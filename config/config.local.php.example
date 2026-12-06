@@ -6,4 +6,4 @@ define('DB_NAME', 'cpanelprefix_dbname');
 define('DB_USER', 'cpanelprefix_user');
 define('DB_PASS', 'strong-password');
 define('IP_HASH_SALT', 'long-random-string');
-define('ALLOWED_HOSTS', 'baglamukhisevastay.in,www.baglamukhisevastay.in');
+define('ALLOWED_HOSTS', 'baglamukhisevastay.online,www.baglamukhisevastay.online');

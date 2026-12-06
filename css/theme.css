@@ -324,3 +324,9 @@ html.dark .contact-card select option { color: #201b18; }
 @media (min-width: 1024px) { .nav-panel .nav-link { font-size: .9rem; padding: .4rem .5rem; } }
 html { scroll-padding-top: 5rem; }
 @media print { .action-bar, .quick-tiles { display: none !important; } }
+
+.maps-bar { background: var(--accent); text-align: center; font-size: .85rem; }
+.maps-bar-link { display: block; padding: .45rem 1rem; color: #fff; text-decoration: none; }
+.maps-bar-link:hover, .maps-bar-link:focus-visible { text-decoration: underline; }
+html.dark .maps-bar { background: #a8324a; }
+@media print { .maps-bar { display: none !important; } }

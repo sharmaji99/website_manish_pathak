@@ -107,9 +107,12 @@ const translations = {
     svcSeva: "सेवा",
     svcOther: "अन्य / परामर्श",
     faqCta: "WhatsApp पर खर्च व उपलब्धता पूछें",
-    mapsBar: "📍 Google Maps पर हमारा बिज़नेस पेज — रास्ता, फ़ोटो और समीक्षाएँ",
+    mapsBar: "Google Maps पर हमारा बिज़नेस पेज — रास्ता, फ़ोटो और समीक्षाएँ",
     mapsCta: "रास्ता देखें",
     socialMaps: "Google Maps",
+    chip1: "शास्त्रीय विधि से पूजा",
+    chip2: "होमस्टे व घर जैसा भोजन",
+    chip3: "ऑनलाइन संकल्प पूजा",
     showMore: "और सेवाएँ देखें",
     showLess: "कम दिखाएँ",
     mantra: "ॐ तत्सत् — कृपा वहीं उतरती है, जहाँ श्रद्धा अनुशासन से मिलती है।",
@@ -281,9 +284,12 @@ const translations = {
     svcSeva: "Seva",
     svcOther: "Other / Guidance",
     faqCta: "Ask cost & availability on WhatsApp",
-    mapsBar: "📍 Our Google Maps business page — directions, photos & reviews",
+    mapsBar: "Our Google Maps business page — directions, photos & reviews",
     mapsCta: "Get directions",
     socialMaps: "Google Maps",
+    chip1: "Authentic Vedic rituals",
+    chip2: "Homestay & home-style meals",
+    chip3: "Online sankalp puja",
     showMore: "Load More Services",
     showLess: "Show Fewer Services",
     mantra: "Om Tat Sat — Grace descends where devotion is aligned with discipline.",
@@ -572,7 +578,7 @@ function applyTheme(theme) {
     const dict = translations[currentLang] || translations.hi;
     btn.setAttribute("aria-pressed", String(theme === "dark"));
     btn.setAttribute("aria-label", dict.themeLabel);
-    btn.textContent = theme === "dark" ? "☀" : "☾";
+    btn.innerHTML = `<svg class="ic" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-${theme === "dark" ? "sun" : "moon"}"/></svg>`;
     btn.title = theme === "dark" ? dict.themeToLight : dict.themeToDark;
   }
 }

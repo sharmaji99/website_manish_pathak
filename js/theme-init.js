@@ -1,5 +1,6 @@
 // Runs before first paint to avoid a light/dark flash.
 (function () {
+  document.documentElement.classList.remove("no-js");
   try {
     var stored = localStorage.getItem("pmp-theme");
     var dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;

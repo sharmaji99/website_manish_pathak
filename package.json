@@ -7,7 +7,10 @@
     "build:css": "tailwindcss -c tailwind.config.js -i src/tailwind.css -o css/tailwind.css --minify",
     "watch:css": "tailwindcss -c tailwind.config.js -i src/tailwind.css -o css/tailwind.css --watch",
     "test": "node --test tests/",
-    "build:images": "node scripts/optimize-images.js"
+    "build:images": "node scripts/optimize-images.js",
+    "prerender": "node scripts/prerender.js",
+    "build": "npm run build:css && npm run prerender",
+    "package": "npm run build && node scripts/package.js"
   },
   "devDependencies": {
     "sharp": "^0.35.6",

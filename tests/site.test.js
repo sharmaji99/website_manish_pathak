@@ -73,3 +73,15 @@ test("local files referenced from HTML exist (except known pending media)", () =
     }
   }
 });
+
+test("no emoji or pictographs in shipped pages and scripts", () => {
+  const re = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}]/u;
+  for (const f of ["index.html", "navratri.html", "privacy.html", "js/main.js", "css/theme.css"]) assert.ok(!re.test(read(f)), f);
+});
+
+test("server-rendered Hindi content is present for SEO", () => {
+  const html = read("index.html");
+  assert.ok(html.includes(translations.hi.heroTitle));
+  assert.ok(html.includes('"@type": "FAQPage"'));
+  assert.ok(html.includes('"LocalBusiness"'));
+});

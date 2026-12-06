@@ -525,48 +525,23 @@ function setupFormValidation() {
       return;
     }
 
-    sending = true;
-    submitBtn.disabled = true;
-    submitBtn.setAttribute("aria-busy", "true");
-    const idleLabel = submitBtn.textContent;
-    submitBtn.textContent = dict.formSending;
-
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-
-    try {
-      const response = await fetch("backend/contact-submit.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest" },
-        signal: controller.signal,
-        body: JSON.stringify({
-          name: name.value.trim(),
-          phone: normalizePhone(phone.value),
-          message: `[${(qs("#service") || {}).value || "Other"}] ` + message.value.trim(),
-          website: honeypot ? honeypot.value : "",
-        }),
-      });
-      const result = await response.json().catch(() => ({ ok: false }));
-      if (!response.ok || !result.ok) {
-        const err = new Error("Submission failed");
-        err.status = response.status;
-        throw err;
-      }
-      status.textContent = dict.formSuccess;
-      status.classList.add("form-ok");
-      form.reset();
-      checks.forEach(([input, err]) => setFieldError(input, err, ""));
-    } catch (error) {
-      const code = error && error.status;
-      status.classList.add("form-fail");
-      status.textContent = code === 429 ? dict.errRate : code ? dict.errServer : dict.errNetwork;
-    } finally {
-      clearTimeout(timeout);
-      sending = false;
-      submitBtn.disabled = false;
-      submitBtn.removeAttribute("aria-busy");
-      submitBtn.textContent = dictNow().formSubmit || idleLabel;
-    }
+    const sel = qs("#service");
+    const svcText = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : "";
+    const isEn = currentLang === "en";
+    const lines = isEn
+      ? ["*Namaste Panditji*", "", "*New enquiry from website*", "━━━━━━━━━━━━━━",
+         `*Service:* ${svcText}`, `*Name:* ${name.value.trim()}`, `*Mobile:* ${normalizePhone(phone.value)}`,
+         "", "*Requirement:*", message.value.trim(), "", "_Sent via baglamukhisevastay.online_"]
+      : ["*नमस्ते पंडित जी*", "", "*वेबसाइट से नया परामर्श*", "━━━━━━━━━━━━━━",
+         `*सेवा:* ${svcText}`, `*नाम:* ${name.value.trim()}`, `*मोबाइल:* ${normalizePhone(phone.value)}`,
+         "", "*आवश्यकता:*", message.value.trim(), "", "_baglamukhisevastay.online के माध्यम से भेजा गया_"];
+    const url = "https://wa.me/919926757320?text=" + encodeURIComponent(lines.join("\n"));
+    const win = window.open(url, "_blank", "noopener");
+    if (!win) window.location.href = url;
+    status.textContent = dict.formSuccess;
+    status.classList.add("form-ok");
+    form.reset();
+    checks.forEach(([input, err]) => setFieldError(input, err, ""));
   });
 }
 

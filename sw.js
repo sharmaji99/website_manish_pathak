@@ -1,6 +1,6 @@
 // Minimal service worker: cache the app shell, fall back to offline.html for page loads.
 // Never touches /backend/ requests (form posts always go to the network).
-const CACHE = "pmp-v3";
+const CACHE = "pmp-v4";
 const SHELL = ["./", "index.html", "navratri.html", "privacy.html", "offline.html", "css/tailwind.css", "css/theme.css", "js/main.js", "js/theme-init.js", "images/logo-96.png", "images/icons.svg"];
 
 self.addEventListener("install", (event) => {
